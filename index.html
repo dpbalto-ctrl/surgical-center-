@@ -1,67 +1,339 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Description" content="Dr. Dimitris Baltogiannis — advanced pelvic surgery and gynecologic oncology in Athens, Ioannina and Chios. Laparoscopic, robotic, open and vaginal surgery chosen by clinical indication.">
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.7">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Athens Gynecologic Surgery Center | Advanced Pelvic Surgery and Gynecologic Oncology</title>
+<meta name="description" content="Dr. Dimitris Baltogiannis — advanced pelvic surgery and gynecologic oncology in Athens, Ioannina and Chios. Laparoscopic, robotic, open and vaginal surgery chosen by clinical indication.">
+<style>
+  :root{--navy:#0b2545;--navy2:#123a6b;--teal:#13859b;--aqua:#7fd3e3;--light:#f4f7fa;--line:#e3e8ee;--text:#1f2a37;--muted:#5b6b7c;--white:#fff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--text);line-height:1.65;background:var(--white)}
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .container{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* Header */
+  header{position:sticky;top:0;background:var(--white);border-bottom:1px solid var(--line);z-index:10}
+  nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px;flex-wrap:wrap;padding:10px 0}
+  .brand{font-weight:700;color:var(--navy);font-size:1.05rem;line-height:1.3}
+  .brand span{display:block;font-weight:400;font-size:.75rem;color:var(--muted)}
+  .brand:hover{text-decoration:none}
+  nav ul{list-style:none;display:flex;gap:22px;flex-wrap:wrap}
+  nav li a{color:var(--navy);font-size:.93rem;font-weight:500}
+
+  /* Buttons */
+  .btn{display:inline-block;background:var(--teal);color:#fff;padding:13px 24px;border-radius:6px;font-weight:600}
+  .btn:hover{text-decoration:none;background:#0f7285}
+  .btn.outline{background:transparent;border:2px solid #fff;color:#fff;padding:11px 22px}
+  .btn.outline:hover{background:rgba(255,255,255,.12)}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:88px 0}
+  .hero .container{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;color:var(--aqua);font-weight:600;margin-bottom:14px}
+  .hero h1{font-size:2.9rem;line-height:1.12;margin-bottom:10px}
+  .hero .role{font-size:1.2rem;color:#c9dbe9;margin-bottom:22px}
+  .hero p{color:#e1ebf4;margin-bottom:14px;max-width:560px}
+  .hero ul{list-style:none;margin:18px 0 30px}
+  .hero li{padding-left:22px;position:relative;color:#e1ebf4;margin-bottom:6px}
+  .hero li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--aqua)}
+  .actions{display:flex;gap:14px;flex-wrap:wrap}
+  .portrait{background:#fff;border-radius:12px;padding:18px;color:var(--text);box-shadow:0 20px 50px rgba(0,0,0,.28)}
+  .photo{background:#dfe6ee;border-radius:8px;aspect-ratio:4/5;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.85rem;margin-bottom:14px}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .portrait strong{display:block;color:var(--navy);font-size:1.1rem}
+  .portrait small{color:var(--muted);display:block}
+
+  /* Sections */
+  section{padding:76px 0}
+  section.alt{background:var(--light)}
+  .label{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;color:var(--teal);font-weight:600;margin-bottom:8px}
+  h2{font-size:2rem;color:var(--navy);line-height:1.2;margin-bottom:14px}
+  .lead{color:var(--muted);max-width:740px;margin-bottom:38px;font-size:1.05rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px}
+  .card h3{color:var(--navy);font-size:1.12rem;margin-bottom:8px}
+  .card p{color:var(--muted)}
+  .card ul{padding-left:18px;color:var(--muted)}
+  .card li{margin-bottom:6px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:36px}
+  .stat{text-align:center;padding:24px 18px;border-radius:10px;background:var(--navy);color:#fff}
+  .stat b{display:block;font-size:2.2rem;color:var(--aqua);line-height:1.1;margin-bottom:6px}
+  .stat span{font-size:.92rem;color:#c9dbe9}
+  .tag{display:inline-block;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;padding:4px 10px;border-radius:20px;margin-bottom:12px}
+  .tag.benign{background:#e2f4f7;color:#0f7285}
+  .tag.onc{background:#e6ecf6;color:var(--navy)}
+  .guidelines{margin-top:30px;padding:20px 24px;border-left:4px solid var(--teal);background:#fff;border-radius:0 8px 8px 0;color:var(--muted)}
+  .cta{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;text-align:center}
+  .cta h2{color:#fff}
+  .cta p{color:#e1ebf4;max-width:680px;margin:0 auto 28px}
+
+  /* Footer */
+  footer{background:var(--navy);color:#c9dbe9;padding:48px 0 32px;font-size:.9rem}
+  footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px}
+  footer h4{color:#fff;margin-bottom:10px;font-size:1rem}
+  footer a{color:var(--aqua)}
+  .notice{font-size:.8rem;color:#9fb3c8;margin-top:32px;padding-top:20px;border-top:1px solid #24406a}
+
+  @media (max-width:860px){
+    .hero{padding:56px 0}
+    .hero .container{grid-template-columns:1fr;gap:36px}
+    .hero h1{font-size:2.2rem}
+    .portrait{max-width:340px}
+    .two{grid-template-columns:1fr}
+    nav ul{gap:14px}
+    section{padding:56px 0}
+    h2{font-size:1.65rem}
+  }
+</style>
 </head>
 <body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="en"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
-<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;meta name="description" content="Dr. Dimitris Baltogiannis — advanced pelvic surgery and gynecologic oncology in Athens, Ioannina and Chios. Laparoscopic, robotic, open and vaginal surgery chosen by clinical indication."&gt;</p>
-<p class="p1">&lt;style&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>:root{--navy:#0b2545;--teal:#13859b;--light:#f4f7fa;--text:#1f2a37;--muted:#5b6b7c;--white:#fff}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>*{box-sizing:border-box;margin:0;padding:0}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>body{font-family:"Helvetica Neue",Arial,sans-serif;color:var(--text);line-height:1.6;background:var(--white)}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>a{color:var(--teal);text-decoration:none}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.container{max-width:1100px;margin:0 auto;padding:0 24px}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>header{position:sticky;top:0;background:var(--white);border-bottom:1px solid #e3e8ee;z-index:10}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>nav{display:flex;align-items:center;justify-content:space-between;height:72px}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.brand{font-weight:700;color:var(--navy);font-size:1.05rem}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.brand span{display:block;font-weight:400;font-size:.75rem;color:var(--muted)}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>nav ul{list-style:none;display:flex;gap:22px}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>nav li a{color:var(--navy);font-size:.95rem}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.btn{display:inline-block;background:var(--teal);color:#fff;padding:12px 22px;border-radius:6px;font-weight:600}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.btn.outline{background:transparent;border:2px solid #fff;color:#fff}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.hero{background:linear-gradient(135deg,var(--navy),#123a6b);color:#fff;padding:90px 0}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.hero .container{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.hero h1{font-size:2.6rem;line-height:1.15;margin-bottom:14px}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.hero h2{font-size:1.2rem;font-weight:400;color:#c9dbe9;margin-bottom:24px}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.hero p{color:#e1ebf4;margin-bottom:28px}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.hero .actions{display:flex;gap:14px;flex-wrap:wrap}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.portrait{background:#fff;border-radius:12px;padding:22px;color:var(--text);box-shadow:0 20px 50px rgba(0,0,0,.25)}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.portrait img{width:100%;border-radius:8px;display:block;margin-bottom:14px;background:#dfe6ee;min-height:260px;object-fit:cover}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.portrait strong{display:block;color:var(--navy);font-size:1.1rem}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.portrait small{color:var(--muted)}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>section{padding:72px 0}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>section.alt{background:var(--light)}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>h3.title{font-size:2rem;color:var(--navy);margin-bottom:12px}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.lead{color:var(--muted);max-width:720px;margin-bottom:36px}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.card{background:#fff;border:1px solid #e3e8ee;border-radius:10px;padding:26px}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.card h4{color:var(--navy);margin-bottom:8px}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.card ul{padding-left:18px;color:var(--muted)}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;margin-top:36px}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.stat{text-align:center;padding:20px;border-radius:10px;background:var(--navy);color:#fff}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.stat b{display:block;font-size:2rem;color:#7fd3e3}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.two ul{padding-left:20px}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.two li{margin-bottom:8px}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>footer{background:var(--navy);color:#c9dbe9;padding:48px 0;font-size:.9rem}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>footer .container{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>footer h5{color:#fff;margin-bottom:10px}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>footer a{color:#7fd3e3}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>.notice{font-size:.8rem;color:#9fb3c8;margin-top:24px;grid-column:1/-1;border-top:1px solid #244...</p>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="brand" href="#top">Athens Gynecologic Surgery Center
+        <span>Advanced Pelvic Surgery and Gynecologic Oncology</span>
+      </a>
+      <ul>
+        <li><a href="#surgeon">The Surgeon</a></li>
+        <li><a href="#conditions">Conditions &amp; Treatments</a></li>
+        <li><a href="#approach">Surgical Approach</a></li>
+        <li><a href="#physicians">For Physicians</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="container">
+    <div>
+      <div class="eyebrow">Athens Gynecologic Surgery Center</div>
+      <h1>Dr. Dimitris Baltogiannis</h1>
+      <div class="role">Advanced Pelvic Surgery and Gynecologic Oncology</div>
+      <p>Laparoscopic, robotic, open and vaginal surgery. The right operation for each patient, chosen by clinical indication and never by trend.</p>
+      <ul>
+        <li>Deputy Director, 1st Gynecologic Oncology Clinic, Hygeia Hospital, Athens</li>
+        <li>Director, Epicurus Obstetrics &amp; Gynecological Surgery Clinic, Ioannina</li>
+        <li>Full specialty training in Germany</li>
+      </ul>
+      <div class="actions">
+        <a class="btn" href="#contact">Book a Consultation</a>
+        <a class="btn outline" href="#physicians">Refer a Patient</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <div class="photo">
+        <!-- Save your portrait as images/dr-baltogiannis.jpg and it appears here automatically -->
+        <img src="images/dr-baltogiannis.jpg" alt="Dr. Dimitris Baltogiannis" onerror="this.remove()">
+      </div>
+      <strong>Dr. Dimitris Baltogiannis</strong>
+      <small>Gynecologic Surgeon &amp; Gynecologic Oncologist</small>
+      <small>Athens &middot; Ioannina &middot; Chios</small>
+    </div>
+  </div>
+</div>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy">
+  <div class="container">
+    <div class="label">Our Philosophy</div>
+    <h2>Patient-centered surgery. Every case is unique.</h2>
+    <p class="lead">Around 90% of gynecologic operations are suited to a minimally invasive approach. The remaining cases, mainly complex pelvic disease and some gynecologic cancers, may truly need open surgery. We do not favor one technique over another. We choose the approach that gives each patient the safest operation and the best outcome.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Indication-driven choice</h3>
+        <p>Laparoscopic, robotic, open or vaginal: each technique has its place. The decision follows the diagnosis, the anatomy and the patient.</p>
+      </div>
+      <div class="card">
+        <h3>Oncologic and operative safety</h3>
+        <p>Treatment follows current international guidelines, with oncologic radicality and surgical safety as fixed priorities.</p>
+      </div>
+      <div class="card">
+        <h3>Short hospital stay</h3>
+        <p>Careful planning, precise technique and modern perioperative care support a faster recovery and less time in hospital.</p>
+      </div>
+      <div class="card">
+        <h3>Tailored to the patient</h3>
+        <p>Age, plans for fertility, previous surgery and personal priorities all shape the plan. No two treatment plans are the same.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SURGEON -->
+<section id="surgeon" class="alt">
+  <div class="container">
+    <div class="label">Meet the Surgeon</div>
+    <h2>Dr. Dimitris Baltogiannis</h2>
+    <p class="lead">A gynecologic surgeon with full specialty training in Germany and a high annual volume of advanced pelvic and oncologic operations, performed with an experienced team at every hospital where he operates.</p>
+    <div class="two">
+      <div class="card">
+        <h3>Positions and training</h3>
+        <ul>
+          <li>Deputy Director, 1st Gynecologic Oncology Clinic, Hygeia Hospital, Athens</li>
+          <li>Director, Epicurus Obstetrics &amp; Gynecological Surgery Clinic, Ioannina</li>
+          <li>Complete specialty training in Obstetrics and Gynecology in Germany</li>
+          <li>[Add: subspecialty titles, fellowships, certifications]</li>
+          <li>[Add: society memberships and publications]</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What sets the practice apart</h3>
+        <ul>
+          <li>All four surgical approaches offered by the same surgeon</li>
+          <li>Benign and oncologic pelvic surgery performed regularly, year-round</li>
+          <li>A dedicated team at each operating site</li>
+          <li>Treatment based on NCCN, ESGO and AGO guidelines</li>
+          <li>Private practice: <a href="https://db-gynecology.gr" target="_blank" rel="noopener">db-gynecology.gr</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>~90%</b><span>of cases suited to minimally invasive surgery</span></div>
+      <div class="stat"><b>4</b><span>surgical approaches, chosen by indication</span></div>
+      <div class="stat"><b>3</b><span>operating locations across Greece</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONDITIONS -->
+<section id="conditions">
+  <div class="container">
+    <div class="label">Conditions &amp; Treatments</div>
+    <h2>What we treat</h2>
+    <p class="lead">For every condition we cover prevention, diagnosis and treatment, based on current international guidelines.</p>
+    <div class="two">
+      <div class="card">
+        <span class="tag benign">Benign conditions</span>
+        <h3>Benign gynecologic surgery</h3>
+        <ul>
+          <li>Uterine fibroids</li>
+          <li>Pelvic organ prolapse</li>
+          <li>Benign ovarian cysts</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag onc">Gynecologic oncology</span>
+        <h3>Cancer and precancerous disease</h3>
+        <ul>
+          <li>Endometrial hyperplasia</li>
+          <li>Endometrial cancer</li>
+          <li>Ovarian cancer</li>
+          <li>Cervical cancer</li>
+          <li>Vaginal cancer</li>
+          <li>Sarcomas</li>
+          <li>Rare ovarian tumors</li>
+        </ul>
+      </div>
+    </div>
+    <div class="guidelines">Our recommendations follow the guidelines of the <strong>NCCN</strong> (National Comprehensive Cancer Network), <strong>ESGO</strong> (European Society of Gynaecological Oncology) and the German <strong>AGO</strong> (Arbeitsgemeinschaft Gyn&auml;kologische Onkologie).</div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section id="approach" class="alt">
+  <div class="container">
+    <div class="label">Surgical Approach</div>
+    <h2>Four techniques. One principle: the right one for you.</h2>
+    <p class="lead">Each approach has clear indications. Offering all four means the recommendation is never limited by what the surgeon can do.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Laparoscopic surgery</h3>
+        <p>Small incisions, less pain and a quick return to daily life. Suitable for the large majority of gynecologic operations.</p>
+      </div>
+      <div class="card">
+        <h3>Robotic surgery</h3>
+        <p>Enhanced precision and visualization for selected complex procedures, with the benefits of a minimally invasive approach.</p>
+      </div>
+      <div class="card">
+        <h3>Open surgery</h3>
+        <p>Still the safest and most effective option in certain oncologic and complex cases, where complete removal of disease is the priority.</p>
+      </div>
+      <div class="card">
+        <h3>Vaginal surgery</h3>
+        <p>No abdominal incisions. An excellent option for prolapse repair and selected hysterectomies.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHYSICIANS -->
+<section id="physicians">
+  <div class="container">
+    <div class="label">For Physicians</div>
+    <h2>A surgical partner for your patients</h2>
+    <p class="lead">When you refer a patient for surgery, she remains your patient. We work as an extension of your care, not as a replacement for it.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Your relationship is protected</h3>
+        <p>We perform the operation and return the patient to you for her ongoing gynecologic care and follow-up.</p>
+      </div>
+      <div class="card">
+        <h3>Clear communication</h3>
+        <p>You receive the surgical plan, the operative report, the histology and our follow-up recommendations.</p>
+      </div>
+      <div class="card">
+        <h3>Shared decisions</h3>
+        <p>You know your patient best. We welcome your input before surgery and you are welcome to take part in her care.</p>
+      </div>
+    </div>
+    <p style="margin-top:32px"><a class="btn" href="#contact">Refer a Patient</a></p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="alt">
+  <div class="container">
+    <div class="label">Contact</div>
+    <h2>Our base</h2>
+    <p class="lead">Consultations take place at Dr. Baltogiannis's private practice in Neo Psychiko, Athens. Surgery is performed at partner hospitals across Greece.</p>
+    <div class="two">
+      <div class="card">
+        <h3>Private Practice, Neo Psychiko</h3>
+        <p>[Add street address]<br>Neo Psychiko, Athens<br>[Add phone]<br>[Add email]</p>
+      </div>
+      <div class="card">
+        <h3>Appointments</h3>
+        <p>[Add consultation hours]<br>Appointments by phone or email.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <h2>Book a consultation</h2>
+    <p>Send us your question or your referral and we will reply with the next steps.</p>
+    <!-- Replace with your real email address -->
+    <a class="btn" href="mailto:YOUR-EMAIL-HERE">Email the Center</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="cols">
+      <div>
+        <h4>Athens Gynecologic Surgery Center</h4>
+        <p>Advanced Pelvic Surgery and Gynecologic Oncology</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <p><a href="#surgeon">The Surgeon</a><br><a href="#conditions">Conditions &amp; Treatments</a><br><a href="#approach">Surgical Approach</a><br><a href="#physicians">For Physicians</a></p>
+      </div>
+      <div>
+        <h4>Private practice</h4>
+        <p>General gynecology and obstetrics:<br><a href="https://db-gynecology.gr" target="_blank" rel="noopener">db-gynecology.gr</a></p>
+      </div>
+    </div>
+    <p class="notice">The information on this website is for general education and does not replace a medical consultation. &copy; 2026 Athens Gynecologic Surgery Center.</p>
+  </div>
+</footer>
+
 </body>
 </html>
