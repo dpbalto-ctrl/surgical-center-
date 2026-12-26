@@ -6,12 +6,28 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from conditions import CONDITIONS
 from endometriosis import ENDOMETRIOSIS
 CONDITIONS.insert(1, ENDOMETRIOSIS)
+import german
+PRE, LANG, LABEL = ("", "en/", "de/"), ("el", "en", "de"), ("Ελληνικά", "English", "Deutsch")
+used = {}
+def T(l):
+    def t(a, b):
+        if l < 2: return (a, b)[l]
+        k = b if b in german.UI else max((k for k in german.UI if b.startswith(k)), key=len, default=None)
+        assert k, "No German text for: " + b
+        assert used.setdefault(k, b) == b, "Ambiguous German key: " + k
+        return german.UI[k]
+    return t
+for c in CONDITIONS:                      # add German as the third entry of every text
+    for k, v in german.COND[c["slug"]].items():
+        assert type(v) is type(c[k][1]) and (isinstance(v, str) or len(v) == len(c[k][1])), (c["slug"], k)
+        c[k] = (*c[k], v)
+    assert all(len(c[k]) == 3 for k in ("name","short","route","overview","signs","prevention","diagnosis","treatment","surgery")) and ("followup" not in c or len(c["followup"]) == 3)
 SITE = ""
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BRAND = "Athens Gynecologic Surgery Center"
 PHONE, TEL, MAIL = "210 671 0270", "+302106710270", "dbmedicaloffice@gmail.com"
-SUB = ("Προηγμένη Πυελική Χειρουργική και Γυναικολογική Ογκολογία", "Advanced Pelvic Surgery and Gynecologic Oncology")
-DOC = ("Δημήτριος Μπαλτογιάννης", "Dr. Dimitris Baltogiannis")
+SUB = ("Προηγμένη Πυελική Χειρουργική και Γυναικολογική Ογκολογία", "Advanced Pelvic Surgery and Gynecologic Oncology", german.SUB)
+DOC = ("Δημήτριος Μπαλτογιάννης", "Dr. Dimitris Baltogiannis", "Dr. Dimitris Baltogiannis")
 NAV = [("surgeon", "Ο χειρουργός", "The Surgeon"), ("conditions", "Παθήσεις και θεραπείες", "Conditions & Treatments"),
        ("approach", "Χειρουργική προσέγγιση", "Surgical Approach"), ("physicians", "Για ιατρούς", "For Physicians"), ("contact", "Επικοινωνία", "Contact")]
 ul = lambda xs: "<ul>" + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"
@@ -19,20 +35,20 @@ card = lambda h, p: f"<div class=\"card\"><h3>{h}</h3><p>{p}</p></div>"
 esc = lambda xs: [e(x) for x in xs]
 
 def page(path, l, title, desc, body):
-    t = lambda a, b: (a, b)[l]
-    full = ("en/" if l else "") + path
+    t = T(l)
+    full = PRE[l] + path
     up = "../" * full.count("/")
-    home = up + ("en/" if l else "") + "index.html"
+    home = up + PRE[l] + "index.html"
     top = "" if path == "index.html" else home
-    other = up + ("" if l else "en/") + path
+    switch = "".join(f'<li><a class="lang" lang="{LANG[i]}" hreflang="{LANG[i]}" href="{up + PRE[i] + path}">{LABEL[i]}</a></li>' for i in range(3) if i != l)
     links = [f'<a href="{top}#{s}">{e(t(g, en))}</a>' for s, g, en in NAV]
     seo = ""
     if SITE:
         u = lambda p: SITE + "/" + p.replace("index.html", "")
-        seo = f'\n<link rel="canonical" href="{u(full)}"><link rel="alternate" hreflang="el" href="{u(path)}"><link rel="alternate" hreflang="en" href="{u("en/" + path)}">'
+        seo = f'\n<link rel="canonical" href="{u(full)}"><link rel="alternate" hreflang="el" href="{u(path)}"><link rel="alternate" hreflang="en" href="{u("en/" + path)}"><link rel="alternate" hreflang="de" href="{u("de/" + path)}">'
     f = os.path.join(ROOT, full); os.makedirs(os.path.dirname(f), exist_ok=True)
     open(f, "w", encoding="utf-8").write(f'''<!DOCTYPE html>
-<html lang="{t("el", "en")}">
+<html lang="{LANG[l]}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -43,20 +59,20 @@ def page(path, l, title, desc, body):
 <body>
 <header><div class="container"><nav>
 <a class="brand" href="{top or "#top"}">{BRAND}<span>{SUB[l]}</span></a>
-<ul>{"".join(f"<li>{x}</li>" for x in links)}<li><a class="lang" lang="{t("en", "el")}" href="{other}">{t("English", "Ελληνικά")}</a></li></ul>
+<ul>{"".join(f"<li>{x}</li>" for x in links)}{switch}</ul>
 </nav></div></header>
 {body.replace("@R/", up).replace("@HOME", top)}
 <footer><div class="container"><div class="cols">
 <div><h4>{BRAND}</h4><p>{SUB[l]}</p></div>
 <div><h4>{t("Περιεχόμενα", "Explore")}</h4><p>{"<br>".join(links)}</p></div>
-<div><h4>{t("Ιδιωτικό ιατρείο", "Private practice")}</h4><p>{t("Γενική γυναικολογία και μαιευτική:", "General gynecology and obstetrics:")}<br><a href="https://db-gynecology.gr{t("", "/en")}" target="_blank" rel="noopener">db-gynecology.gr</a></p></div>
+<div><h4>{t("Ιδιωτικό ιατρείο", "Private practice")}</h4><p>{t("Γενική γυναικολογία και μαιευτική:", "General gynecology and obstetrics:")}<br><a href="https://db-gynecology.gr{"/en" if l else ""}" target="_blank" rel="noopener">db-gynecology.gr</a></p></div>
 </div><p class="notice">{t("Οι πληροφορίες της ιστοσελίδας έχουν ενημερωτικό χαρακτήρα και δεν αντικαθιστούν την ιατρική εξέταση.", "The information on this website is for general education and does not replace a medical consultation.")} &copy; 2026 {BRAND}.</p></div></footer>
 </body>
 </html>
 ''')
 
-for l in (0, 1):
-    t = lambda a, b: (a, b)[l]
+for l in (0, 1, 2):
+    t = T(l)
     posts = [t("Α΄ Κλινική Γυναικολογικής Ογκολογίας, Νοσοκομείο Υγεία, Αθήνα", "1st Gynecologic Oncology Clinic, Hygeia Hospital, Athens"),
              t("Κλινική Μαιευτικής και Γυναικολογικής Χειρουργικής Epicurus, Ιωάννινα", "Epicurus Obstetrics &amp; Gynecological Surgery Clinic, Ioannina")]
     clist = lambda g: ul(f'<a href="conditions/{c["slug"]}.html">{e(c["name"][l])}</a><small>{e(c["short"][l])}</small>' for c in CONDITIONS if c["group"] == g)
@@ -90,7 +106,7 @@ for l in (0, 1):
        t("Χαρτογράφηση λεμφαδένα φρουρού με ICG στον καρκίνο ενδομητρίου και τραχήλου", "Sentinel lymph node mapping with ICG in endometrial and cervical cancer"),
        t("Έμπειρη ομάδα σε κάθε νοσοκομείο", "An experienced team at each operating site"),
        t("Συμμετοχή σε διεθνείς κλινικές μελέτες, ομιλίες σε συνέδρια και δημοσιεύσεις", "International clinical trials, conference lectures and publications"),
-       t("Ιδιωτικό ιατρείο: ", "Private practice: ") + f'<a href="https://db-gynecology.gr{t("", "/en")}" target="_blank" rel="noopener">db-gynecology.gr</a>'])}</div></div>
+       t("Ιδιωτικό ιατρείο: ", "Private practice: ") + f'<a href="https://db-gynecology.gr{"/en" if l else ""}" target="_blank" rel="noopener">db-gynecology.gr</a>'])}</div></div>
 <div class="stats"><div class="stat"><b>~90%</b><span>{t("των περιπτώσεων κατάλληλες για ελάχιστα επεμβατική χειρουργική", "of cases suited to minimally invasive surgery")}</span></div><div class="stat"><b>4</b><span>{t("χειρουργικές προσεγγίσεις, με βάση την ένδειξη", "surgical approaches, chosen by indication")}</span></div><div class="stat"><b>3</b><span>{t("πόλεις στην Ελλάδα όπου χειρουργεί", "operating locations across Greece")}</span></div></div>''')
     body += sec("conditions", "", t("Παθήσεις και θεραπείες", "Conditions &amp; Treatments"), t("Τι αντιμετωπίζουμε", "What we treat"),
       t("Επιλέξτε μια πάθηση για την πρόληψη, τη διάγνωση και τη θεραπεία της.", "Choose a condition to read about its prevention, diagnosis and treatment."),
@@ -125,4 +141,5 @@ for l in (0, 1):
 <div class="two">{box(t("Διάγνωση", "Diagnosis"), "diagnosis")}{box(t("Θεραπεία", "Treatment"), "treatment")}</div>
 {box(t("Παρακολούθηση", "Follow-up"), "followup") if "followup" in c else ""}
 <div class="card"><h2>{t("Η χειρουργική μας προσέγγιση", "Our surgical approach")}</h2><p><strong>{e(g("route"))}</strong></p><p>{e(g("surgery"))}</p></div>{refs}</div></section>{cta}''')
+assert set(german.UI) == set(used), set(german.UI) - set(used)
 print("built")
