@@ -11,7 +11,7 @@ UI = {
 "For a first assessment": "Für eine Erstvorstellung, eine Zweitmeinung oder eine Überweisung.", "Call": "Anrufen:",
 "Benign conditions": "Gutartige Erkrankungen", "Gynecologic oncology": "Gynäkologische Onkologie",
 "Laparoscopic, robotic, open and vaginal surgery. The right": "Laparoskopische, robotische, offene und vaginale Chirurgie. Die richtige Operation für jede Patientin, gewählt nach klinischer Indikation und nie nach Trend.",
-"Former senior consultant": "Ehemaliger Oberarzt, Klinikum Aschaffenburg", "Full specialty training": "Vollständige Facharztausbildung in Deutschland", "Refer a Patient": "Patientin überweisen",
+"Former senior consultant": "Ehemaliger Oberarzt, Klinikum Aschaffenburg", "Refer a Patient": "Patientin überweisen",
 "Our Philosophy": "Unsere Philosophie", "Patient-centered surgery": "Die Patientin im Mittelpunkt. Jeder Fall ist einzigartig.",
 "Around 90%": "Rund 90 % der gynäkologischen Operationen eignen sich für einen minimalinvasiven Zugang. Die übrigen Fälle, vor allem komplexe Erkrankungen des Beckens und einige gynäkologische Karzinome, können tatsächlich eine offene Operation erfordern. Wir bevorzugen kein Verfahren grundsätzlich. Wir wählen den Zugang, der jeder Patientin die sicherste Operation und das beste Ergebnis bietet.",
 "Indication-driven": "Entscheidung nach Indikation",
