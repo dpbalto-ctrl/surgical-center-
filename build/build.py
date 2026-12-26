@@ -83,7 +83,7 @@ for l in (0, 1, 2):
     body = f'''<div class="hero" id="top"><div class="container"><div>
 <div class="eyebrow">{BRAND}</div><h1>{DOC[l]}</h1><div class="role">{SUB[l]}</div>
 <p>{t("Λαπαροσκοπική, ρομποτική, ανοιχτή και κολπική χειρουργική. Η σωστή επέμβαση για κάθε ασθενή, με κριτήριο την ένδειξη και ποτέ τη μόδα.", "Laparoscopic, robotic, open and vaginal surgery. The right operation for each patient, chosen by clinical indication and never by trend.")}</p>
-{ul(posts + [t("Τέως Επιμελητής Α΄, Klinikum Aschaffenburg, Γερμανία", "Former senior consultant (Oberarzt), Klinikum Aschaffenburg, Germany"), t("Εξ ολοκλήρου ειδίκευση στην Γερμανία", "Full specialty training in Germany")])}
+{ul(posts + [t("Εξ ολοκλήρου ειδίκευση στην Γερμανία", "Full specialty training in Germany"), t("Τέως Επιμελητής Α΄, Klinikum Aschaffenburg, Γερμανία", "Former senior consultant (Oberarzt), Klinikum Aschaffenburg, Germany")])}
 <div class="actions"><a class="btn" href="#contact">{t("Κλείστε ραντεβού", "Book a Consultation")}</a><a class="btn outline" href="#physicians">{t("Παραπομπή ασθενούς", "Refer a Patient")}</a></div></div>
 <div class="portrait"><div class="photo"><!-- Save the portrait as images/dr-baltogiannis.jpg --><img src="@R/images/dr-baltogiannis.jpg" alt="{DOC[l]}" onerror="this.remove()"></div></div></div></div>
 '''
