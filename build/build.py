@@ -40,7 +40,7 @@ def page(path, l, title, desc, body):
     up = "../" * full.count("/")
     home = up + PRE[l] + "index.html"
     top = "" if path == "index.html" else home
-    switch = "".join(f'<li><a class="lang" lang="{LANG[i]}" hreflang="{LANG[i]}" href="{up + PRE[i] + path}">{LABEL[i]}</a></li>' for i in range(3) if i != l)
+    switch = "".join(f'<a lang="{LANG[i]}" hreflang="{LANG[i]}" href="{up + PRE[i] + path}" aria-label="{LABEL[i]}"{" aria-current=true" if i == l else ""}>{("ΕΛ", "EN", "DE")[i]}</a>' for i in range(3))
     links = [f'<a href="{top}#{s}">{e(t(g, en))}</a>' for s, g, en in NAV]
     seo = ""
     if SITE:
@@ -59,7 +59,8 @@ def page(path, l, title, desc, body):
 <body>
 <header><div class="container"><nav>
 <a class="brand" href="{top or "#top"}">{BRAND}<span>{SUB[l]}</span></a>
-<ul>{"".join(f"<li>{x}</li>" for x in links)}{switch}</ul>
+<div class="langs">{switch}</div>
+<ul>{"".join(f"<li>{x}</li>" for x in links)}</ul>
 </nav></div></header>
 {body.replace("@R/", up).replace("@HOME", top)}
 <footer><div class="container"><div class="cols">

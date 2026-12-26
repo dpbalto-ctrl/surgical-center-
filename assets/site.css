@@ -82,7 +82,13 @@
   }
 
   /* Additions to the original design */
-  nav .lang{border:1px solid var(--line);border-radius:6px;padding:7px 12px}
+  nav{row-gap:4px}
+  nav ul{width:100%}
+  .langs{display:flex;margin-right:-10px}
+  .langs a{color:var(--muted);font-size:.85rem;font-weight:500;letter-spacing:.04em;padding:8px 10px;position:relative}
+  .langs a+a::before{content:"";position:absolute;left:0;top:50%;height:12px;margin-top:-6px;border-left:1px solid #c5ced8}
+  .langs a:hover{color:var(--teal);text-decoration:none}
+  .langs a[aria-current]{color:var(--navy);font-weight:700}
   html{scroll-padding-top:90px}
   a:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
   .card li a{font-weight:600}
@@ -95,3 +101,4 @@
   .guidelines ul{padding-left:18px;margin-top:10px;font-size:.92rem}
   @media (max-width:860px){.stats{grid-template-columns:1fr}.hero.sub h1{font-size:2rem}header{position:static}html{scroll-padding-top:10px}}
   .portrait .photo{margin-bottom:0}
+  @media (max-width:860px){.brand{flex:1;min-width:0}.langs a{padding:12px 9px}}
