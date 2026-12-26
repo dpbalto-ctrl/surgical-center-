@@ -94,3 +94,4 @@
   .detail .card p,.detail .card li{color:var(--text)}
   .guidelines ul{padding-left:18px;margin-top:10px;font-size:.92rem}
   @media (max-width:860px){.stats{grid-template-columns:1fr}.hero.sub h1{font-size:2rem}header{position:static}html{scroll-padding-top:10px}}
+  .portrait .photo{margin-bottom:0}
