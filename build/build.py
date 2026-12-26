@@ -109,8 +109,8 @@ for l in (0, 1):
       + card(t("Κοινές αποφάσεις", "Shared decisions"), t("Γνωρίζετε την ασθενή σας καλύτερα. Η γνώμη σας πριν από το χειρουργείο είναι ευπρόσδεκτη, όπως και η συμμετοχή σας στη φροντίδα της.", "You know your patient best. We welcome your input before surgery and you are welcome to take part in her care."))
       + f'</div><p style="margin-top:32px"><a class="btn" href="#contact">{t("Παραπομπή ασθενούς", "Refer a Patient")}</a></p>')
     body += sec("contact", "alt", t("Επικοινωνία", "Contact"), t("Η έδρα μας", "Our base"),
-      t("Τα ραντεβού γίνονται στο ιδιωτικό ιατρείο του Δημητρίου Μπαλτογιάννη στο Νέο Ψυχικό.", "Consultations take place at Dr. Baltogiannis's private practice in Neo Psychiko, Athens."),
-      '<div class="two">' + card(t("Ιδιωτικό ιατρείο, Νέο Ψυχικό", "Private Practice, Neo Psychiko"), t("Λεωφ. Κηφισίας 340<br>Νέο Ψυχικό, Αθήνα", "340 Kifisias Ave<br>Neo Psychiko, Athens") + f'<br><a href="tel:{TEL}">{PHONE}</a><br><a href="mailto:{MAIL}">{MAIL}</a>')
+      t("Τα ραντεβού γίνονται στο Νέο Ψυχικό, στην Αθήνα.", "Consultations take place in Neo Psychiko, Athens."),
+      '<div class="two">' + card(t("Αθήνα", "Athens"), t("Λεωφ. Κηφισίας 340<br>Νέο Ψυχικό, Αθήνα", "340 Kifisias Ave<br>Neo Psychiko, Athens") + f'<br><a href="tel:{TEL}">{PHONE}</a><br><a href="mailto:{MAIL}">{MAIL}</a>')
       + card(t("Ραντεβού και παραπομπές", "Appointments and referrals"), t("Με τηλέφωνο ή email. Φέρτε προηγούμενες εξετάσεις, απεικονίσεις και ιστολογικές. Συνάδελφοι: παρακαλούμε μην στέλνετε προσωπικά δεδομένα ασθενών με απλό email.", "By phone or email. Please bring earlier test results, imaging and histology. Colleagues: please do not send identifiable patient data by ordinary email.")) + "</div>")
     page("index.html", l, f"{BRAND} | {SUB[l]}", t("Δημήτριος Μπαλτογιάννης: λαπαροσκοπική, ρομποτική, ανοιχτή και κολπική γυναικολογική χειρουργική με βάση την ένδειξη. Αθήνα, Ιωάννινα, Χίος.", "Dr. Dimitris Baltogiannis: laparoscopic, robotic, open and vaginal gynecologic surgery chosen by clinical indication. Athens, Ioannina and Chios."), body + cta)
 
