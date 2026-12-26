@@ -44,6 +44,8 @@ UI = {
 "Each approach has": "Jeder Zugang hat klare Indikationen. Weil wir alle vier anbieten, wird die Empfehlung nie dadurch begrenzt, was der Operateur beherrscht.",
 "Laparoscopic surgery": "Laparoskopische Chirurgie", "Small incisions": "Kleine Schnitte, weniger Schmerzen und eine schnelle Rückkehr in den Alltag. Für die große Mehrheit der gynäkologischen Operationen geeignet.",
 "Robotic surgery": "Robotische Chirurgie", "Enhanced precision": "Höhere Präzision und bessere Sicht bei ausgewählten komplexen Eingriffen, mit den Vorteilen eines minimalinvasiven Zugangs.",
+"Dr. Dimitris Baltogiannis at the": "Dr. Dimitris Baltogiannis an der Konsole für robotische Chirurgie", "Trained in robotic": "Ausbildung in robotischer Chirurgie",
+"Dr. Baltogiannis trained": "Dr. Baltogiannis absolvierte seine Ausbildung in robotischer Chirurgie am STAN Institute der Université de Lorraine in Frankreich. Den robotischen Zugang empfehlen wir, wenn er der einzelnen Patientin einen echten Vorteil bringt.",
 "Open surgery": "Offene Chirurgie", "The right option in": "Die richtige Wahl bei bestimmten onkologischen und komplexen Fällen, in denen die vollständige Entfernung der Erkrankung Vorrang hat.",
 "Vaginal surgery": "Vaginale Chirurgie", "No abdominal incisions. An": "Keine Bauchschnitte. Eine sehr gute Option bei Senkungsoperationen und ausgewählten Hysterektomien.",
 "A surgical partner": "Ein operativer Partner für Ihre Patientinnen",
