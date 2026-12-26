@@ -83,7 +83,7 @@ for l in (0, 1, 2):
     body = f'''<div class="hero" id="top"><div class="container"><div>
 <div class="eyebrow">{BRAND}</div><h1>{DOC[l]}</h1><div class="role">{SUB[l]}</div>
 <p>{t("Λαπαροσκοπική, ρομποτική, ανοιχτή και κολπική χειρουργική. Η σωστή επέμβαση για κάθε ασθενή, με κριτήριο την ένδειξη και ποτέ τη μόδα.", "Laparoscopic, robotic, open and vaginal surgery. The right operation for each patient, chosen by clinical indication and never by trend.")}</p>
-{ul(posts + [t("Εξ ολοκλήρου ειδίκευση στην Γερμανία", "Full specialty training in Germany")])}
+{ul(posts + [t("Τέως Επιμελητής Α΄, Klinikum Aschaffenburg, Γερμανία", "Former senior consultant (Oberarzt), Klinikum Aschaffenburg, Germany"), t("Εξ ολοκλήρου ειδίκευση στην Γερμανία", "Full specialty training in Germany")])}
 <div class="actions"><a class="btn" href="#contact">{t("Κλείστε ραντεβού", "Book a Consultation")}</a><a class="btn outline" href="#physicians">{t("Παραπομπή ασθενούς", "Refer a Patient")}</a></div></div>
 <div class="portrait"><div class="photo"><!-- Save the portrait as images/dr-baltogiannis.jpg --><img src="@R/images/dr-baltogiannis.jpg" alt="{DOC[l]}" onerror="this.remove()"></div></div></div></div>
 '''
@@ -96,7 +96,7 @@ for l in (0, 1, 2):
     body += sec("surgeon", "alt", t("Ο χειρουργός", "Meet the Surgeon"), DOC[l] + ", MD, MHBA",
       t("Χειρουργός γυναικολόγος με πλήρη εκπαίδευση στη Γερμανία και συστηματική ενασχόληση με την προηγμένη πυελική και ογκολογική χειρουργική, με έμπειρη ομάδα σε κάθε νοσοκομείο όπου χειρουργεί.", "A gynecologic surgeon with full specialty training in Germany who performs advanced pelvic and oncologic operations regularly, with an experienced team at every hospital where he operates."),
       f'''<div class="two"><div class="card"><h3>{t("Κλινικές και εκπαίδευση", "Clinics and training")}</h3>{ul(posts + [
-       t("Klinikum Aschaffenburg, Γερμανία, 2010–2019: ειδικευόμενος και στη συνέχεια επιμελητής (Oberarzt), στην ομάδα του Καθ. Δρ. A. T. Teichmann", "Klinikum Aschaffenburg, Germany, 2010–2019: resident, then senior consultant (Oberarzt), in the team of Prof. Dr. A. T. Teichmann"),
+       t("Klinikum Aschaffenburg, Γερμανία, 2010–2019: ειδικευόμενος και στη συνέχεια Επιμελητής Α΄ (Oberarzt), στην ομάδα του Καθ. Δρ. A. T. Teichmann", "Klinikum Aschaffenburg, Germany, 2010–2019: resident, then senior consultant (Oberarzt), in the team of Prof. Dr. A. T. Teichmann"),
        t("Τίτλος ειδικότητας Μαιευτικής και Γυναικολογίας, Ιατρικός Σύλλογος Βαυαρίας", "Board certification in Obstetrics and Gynecology, Bavarian Medical Association"),
        t("Λαπαροσκοπική χειρουργική, MIC Zentrum, Γκίσεν", "Laparoscopic surgery, MIC Zentrum, Giessen"),
        t("Ρομποτική χειρουργική, STAN Institute, Université de Lorraine", "Robotic surgery, STAN Institute, Université de Lorraine"),
