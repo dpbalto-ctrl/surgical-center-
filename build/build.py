@@ -7,6 +7,7 @@ from conditions import CONDITIONS
 from endometriosis import ENDOMETRIOSIS
 CONDITIONS.insert(1, ENDOMETRIOSIS)
 import german
+from extra import JOURNEY, SECOND, FAQ, FAQ_H
 PRE, LANG, LABEL = ("", "en/", "de/"), ("el", "en", "de"), ("Ελληνικά", "English", "Deutsch")
 used = {}
 def T(l):
@@ -41,6 +42,7 @@ def page(path, l, title, desc, body):
     home = up + PRE[l] + "index.html"
     top = "" if path == "index.html" else home
     switch = "".join(f'<a lang="{LANG[i]}" hreflang="{LANG[i]}" href="{up + PRE[i] + path}" aria-label="{LABEL[i]}"{" aria-current=true" if i == l else ""}>{("ΕΛ", "EN", "DE")[i]}</a>' for i in range(3))
+    extra = {k: f'<a href="{top}#{k}">{d["label"][l]}</a>' for k, d in (("your-surgery", JOURNEY), ("second-opinion", SECOND))}
     links = [f'<a href="{top}#{s}">{e(t(g, en))}</a>' for s, g, en in NAV]
     seo = ""
     if SITE:
@@ -60,12 +62,12 @@ def page(path, l, title, desc, body):
 <header><div class="container"><nav>
 <a class="brand" href="{top or "#top"}">{BRAND}<span>{SUB[l]}</span></a>
 <div class="langs">{switch}</div>
-<ul>{"".join(f"<li>{x}</li>" for x in links)}</ul>
+<ul>{"".join(f"<li>{x}</li>" for x in links[:3] + [extra["second-opinion"]] + links[3:])}</ul>
 </nav></div></header>
 {body.replace("@R/", up).replace("@HOME", top)}
 <footer><div class="container"><div class="cols">
 <div><h4>{BRAND}</h4><p>{SUB[l]}</p></div>
-<div><h4>{t("Περιεχόμενα", "Explore")}</h4><p>{"<br>".join(links)}</p></div>
+<div><h4>{t("Περιεχόμενα", "Explore")}</h4><p>{"<br>".join(links[:3] + list(extra.values()) + links[3:])}</p></div>
 <div><h4>{t("Ιδιωτικό ιατρείο", "Private practice")}</h4><p>{t("Γενική γυναικολογία και μαιευτική:", "General gynecology and obstetrics:")}<br><a href="https://db-gynecology.gr{"/en" if l else ""}" target="_blank" rel="noopener">db-gynecology.gr</a></p></div>
 </div><p class="notice">{t("Οι πληροφορίες της ιστοσελίδας έχουν ενημερωτικό χαρακτήρα και δεν αντικαθιστούν την ιατρική εξέταση.", "The information on this website is for general education and does not replace a medical consultation.")} &copy; 2026 {BRAND}.</p></div></footer>
 </body>
@@ -120,6 +122,9 @@ for l in (0, 1, 2):
       + card(t("Ανοιχτή", "Open surgery"), t("Η ενδεδειγμένη επιλογή σε ορισμένες ογκολογικές και σύνθετες περιπτώσεις, όπου προέχει η πλήρης αφαίρεση της νόσου.", "The right option in certain oncologic and complex cases, where complete removal of disease is the priority."))
       + card(t("Κολπική", "Vaginal surgery"), t("Χωρίς τομές στην κοιλιά. Πολύ καλή επιλογή για την πρόπτωση και για επιλεγμένες υστερεκτομές.", "No abdominal incisions. An excellent option for prolapse repair and selected hysterectomies.")) + "</div>"
       + f'<div class="card feature"><img src="@R/images/robotic-surgery.jpg" width="1100" height="825" loading="lazy" alt="{t("Ο Δημήτριος Μπαλτογιάννης στην κονσόλα ρομποτικής χειρουργικής", "Dr. Dimitris Baltogiannis at the robotic surgery console")}"><div><h3>{t("Εκπαίδευση στη ρομποτική χειρουργική", "Trained in robotic surgery")}</h3><p>{t("Ο Δημήτριος Μπαλτογιάννης εκπαιδεύτηκε στη ρομποτική χειρουργική στο STAN Institute του Université de Lorraine, στη Γαλλία. Η ρομποτική προτείνεται όταν προσφέρει ουσιαστικό όφελος στη συγκεκριμένη ασθενή.", "Dr. Baltogiannis trained in robotic surgery at the STAN Institute of the Université de Lorraine in France. We recommend the robotic approach when it offers a real benefit to the individual patient.")}</p></div></div>')
+    J, S = JOURNEY, SECOND
+    body += sec("your-surgery", "", J["label"][l], J["h"][l], J["lead"][l], '<ol class="steps">' + "".join(f"<li><h3>{h[l]}</h3><p>{p[l]}</p></li>" for h, p in J["steps"]) + f'</ol><div class="guidelines warn">{J["warn"][l]}</div>')
+    body += sec("second-opinion", "alt", S["label"][l], S["h"][l], S["lead"][l], '<div class="grid">' + "".join(f'<div class="card"><h3>{h[l]}</h3>{ul(x[l] for x in xs)}</div>' for h, xs in S["cards"]) + f'</div><div class="guidelines">{S["note"][l]}</div><p style="margin-top:32px"><a class="btn" href="#contact">{S["btn"][l]}</a></p>')
     body += sec("physicians", "", t("Για ιατρούς", "For Physicians"), t("Χειρουργικός συνεργάτης για τις ασθενείς σας", "A surgical partner for your patients"),
       t("Όταν παραπέμπετε μια ασθενή για χειρουργείο, παραμένει δική σας ασθενής. Λειτουργούμε ως προέκταση της φροντίδας σας και όχι ως υποκατάστατό της.", "When you refer a patient for surgery, she remains your patient. We work as an extension of your care, not as a replacement for it."),
       '<div class="grid">' + card(t("Η σχέση σας προστατεύεται", "Your relationship is protected"), t("Κάνουμε την επέμβαση και η ασθενής επιστρέφει σε εσάς για τη γυναικολογική της παρακολούθηση.", "We perform the operation and return the patient to you for her ongoing gynecologic care and follow-up."))
@@ -136,12 +141,13 @@ for l in (0, 1, 2):
         g = lambda k: c[k][l]
         box = lambda h, k: f'<div class="card"><h2>{h}</h2>{ul(esc(g(k)))}</div>'
         onco = c["group"] == "onc"
+        faq = f'<div class="card faq"><h2>{FAQ_H[l]}</h2>' + "".join(f"<details><summary>{e(q[l])}</summary><p>{e(a[l])}</p></details>" for q, a in FAQ[c["slug"]]) + "</div>"
         refs = (f'<div class="guidelines"><strong>{t("Κατευθυντήριες οδηγίες", "Guidelines")}</strong>' + (f' {t("Λαμβάνονται επίσης υπόψη οι οδηγίες NCCN και AGO.", "NCCN and AGO guidelines are also taken into account.")}' if onco else "") + (ul(esc(c["refs"])) if c["refs"] else "") + "</div>") if onco or c["refs"] else ""
         page(f'conditions/{c["slug"]}.html', l, f'{g("name")} | {BRAND}', g("short"), f'''<div class="hero sub"><div class="container"><p class="crumb"><a href="@HOME#conditions">{t("Παθήσεις και θεραπείες", "Conditions &amp; Treatments")}</a></p><div class="eyebrow">{onc if onco else ben}</div><h1>{e(g("name"))}</h1><p>{e(g("short"))}</p></div></div>
 <section class="alt"><div class="container detail"><div class="card"><h2>{t("Τι είναι", "Overview")}</h2><p>{e(g("overview"))}</p></div>
 <div class="two">{box(t("Συμπτώματα", "Symptoms"), "signs")}{box(t("Πρόληψη", "Prevention"), "prevention")}</div>
 <div class="two">{box(t("Διάγνωση", "Diagnosis"), "diagnosis")}{box(t("Θεραπεία", "Treatment"), "treatment")}</div>
 {box(t("Παρακολούθηση", "Follow-up"), "followup") if "followup" in c else ""}
-<div class="card"><h2>{t("Η χειρουργική μας προσέγγιση", "Our surgical approach")}</h2><p><strong>{e(g("route"))}</strong></p><p>{e(g("surgery"))}</p></div>{refs}</div></section>{cta}''')
+<div class="card"><h2>{t("Η χειρουργική μας προσέγγιση", "Our surgical approach")}</h2><p><strong>{e(g("route"))}</strong></p><p>{e(g("surgery"))}</p></div>{faq}{refs}</div></section>{cta}''')
 assert set(german.UI) == set(used), set(german.UI) - set(used)
 print("built")

@@ -106,3 +106,13 @@
   .feature img{width:100%;height:auto;border-radius:8px;display:block}
   .feature h3{font-size:1.25rem}
   @media (max-width:700px){.feature{grid-template-columns:1fr;gap:18px}.feature div{padding:0 8px 8px}}
+  .steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+  .steps li{counter-increment:s;border-top:3px solid var(--teal);padding-top:16px}
+  .steps li::before{content:counter(s);display:block;font-size:1.5rem;font-weight:700;color:var(--teal);line-height:1.2;margin-bottom:6px}
+  .steps h3{color:var(--navy);font-size:1.12rem;margin-bottom:8px}.steps p{color:var(--muted);font-size:.95rem}
+  section:not(.alt) .guidelines.warn{background:var(--light);color:var(--text)}
+  .faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}
+  .faq summary{cursor:pointer;padding:14px 0;font-weight:600;color:var(--navy)}.faq summary:hover{color:var(--teal)}
+  .faq summary:focus-visible{outline:3px solid var(--aqua)}
+  .faq details p{padding:0 0 16px 18px;max-width:760px}
+  @media (max-width:960px){.steps{grid-template-columns:1fr;gap:20px}}
